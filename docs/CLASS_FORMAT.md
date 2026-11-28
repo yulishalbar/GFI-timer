@@ -1,5 +1,48 @@
 # Class format
 
+`mat-pilates-weights-block-03` ("Block + Weights Mat Pilates #3") version 9
+copies the original Block + Weights course with a revised warm-up: Thread the
+needle left (30s), right (30s), Cat and cows (60s), Child's pose to cobra (60s),
+Cobra twists (30s), and Downward facing dog (30s). The existing 60-second
+circuit-preview rest follows and sets up the new first circuit, core.
+Lying on the back with legs in tabletop, perform Tabletop arm sweep crunch,
+add opposite leg extension, add rainbow arm during crunch, then hold the
+crunch and leg extension with rainbow arm (40s each). The side badge identifies
+the working arm: left arm with right leg first, then right arm with left leg.
+Twenty-second Bicycles passing weight between legs finish each side's sequence.
+There are no internal rests. After both sides, Windshield wipers lasts 10 seconds,
+followed by the existing 60-second core end rest.
+The old core exercises and setup rest are replaced. Upper body follows core as
+Circuit #2: eleven 20-second movements without internal rests, kneeling with
+knees grounded and hips hovering just above the heels. Perform hinged reverse
+fly; reverse fly + hinged row (flip palms toward knees for the row); hinged row;
+hinged row to upright front arm raise; front raise; front raise to lateral raise;
+Chest fly (formerly Open arms to the sides); hinged to upright Serve the platter;
+hinged triceps extensions to upright Serve the platter; hinged triceps extensions
+to biceps curls; and biceps curls. The two triceps combinations use hinged
+kickback-style extensions rather than the former overhead extensions.
+Serve the platter starts hinged at the bottom and lifts the torso out of the
+hinge as the arms extend. The core end rest provides the 60-second kneeling setup;
+the old upper-body setup rest and exercises are replaced. Side body, lower body,
+and Core + glutes + upper body follow as Circuits #3–5.
+Lower body is replaced by six 30-second movements per side: Sumo squat with
+foot on block, Sumo squat to lateral lunge, Lateral lunge with foot on block,
+Lateral lunge pulses, Close squat on block, and Close squat pulses. The second
+lateral-lunge step is pulses, as confirmed by the instructor. The side badge
+identifies the floor foot and weight hand: right foot on block / left hand first,
+then left foot on block / right hand. Close squats bring both feet onto the
+block while retaining that hand; use the floor if both feet cannot be fully
+supported. The existing 120-second setup and 30-second side switch remain;
+there are no rests between movements on a side.
+Circuit #5 replaces Single leg pike on each side with the shared Bird-dog
+extension and crunch movement (Bird Dog Crunch), retaining 40 seconds and each
+placement's side. All 15-second rests between its movements are removed;
+the 120-second setup and 30-second side switch remain. Other movements and
+durations stay the same.
+Other exercise schedules and text-only presentation are retained. Total duration
+is 58:30. Shared exercise records are reused; new movements have instructions
+and await dedicated visual guides.
+
 `no-equipment-mat-pilates` ("No Equipment Mat Pilates") version 14 uses July 24's
 course with its first core circuit replaced by July 31's two core rounds,
 with a single 20-second rest after the first round's Scissors, before the second

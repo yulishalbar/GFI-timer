@@ -9,6 +9,7 @@ import { matPilatesBand, matPilatesBandCatalog } from "./mat-pilates-band";
 import { matPilatesBandWeights, matPilatesBandWeightsCatalog } from "./mat-pilates-band-weights";
 import { matPilatesRing, matPilatesRingCatalog } from "./mat-pilates-ring";
 import { matPilatesWeightsBlock, matPilatesWeightsBlockCatalog } from "./mat-pilates-weights-block";
+import { matPilatesWeightsBlock03, matPilatesWeightsBlock03Catalog } from "./mat-pilates-weights-block-03";
 import { matPilatesBall } from "./mat-pilates-ball";
 import { matPilatesWeightsBlockPlank, matPilatesWeightsBlockPlankCatalog } from "./mat-pilates-weights-block-plank";
 import { mergeExerciseCatalogs } from "../catalog/merge-catalogs";
@@ -24,6 +25,7 @@ import { noEquipmentMatPilates, noEquipmentMatPilatesCatalog } from "./no-equipm
  * but showing both would just be the same class twice.
  */
 const classDefinitions: readonly unknown[] = [
+  matPilatesWeightsBlock03,
   noEquipmentMatPilates,
   matPilatesBandWeights,
   slidersClass02,
@@ -43,6 +45,7 @@ const classDefinitions: readonly unknown[] = [
 export const availableClasses: readonly CompiledClass[] = classDefinitions.map(compileClass);
 
 export const availableExerciseCatalog = mergeExerciseCatalogs(
+  matPilatesWeightsBlock03Catalog.catalog,
   noEquipmentMatPilatesCatalog.catalog,
   matPilatesBandWeightsCatalog.catalog,
   slidersClass02Catalog.catalog,
@@ -58,6 +61,7 @@ export const availableExerciseCatalog = mergeExerciseCatalogs(
 );
 
 export const courseTagsById: Readonly<Record<string, readonly string[]>> = {
+  "mat-pilates-weights-block-03": matPilatesWeightsBlock03Catalog.course.tags,
   "no-equipment-mat-pilates": noEquipmentMatPilatesCatalog.course.tags,
   "mat-pilates-band-weights": matPilatesBandWeightsCatalog.course.tags,
   "sliders-class-02": slidersClass02Catalog.course.tags,

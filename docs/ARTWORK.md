@@ -1,5 +1,17 @@
 # Exercise artwork
 
+Block + Weights Mat Pilates #3 remains text-only. Its new Child's pose to cobra
+and Cobra twists movements have instructions; dedicated visual guides are pending.
+Its supine tabletop arm-sweep crunch, opposite-leg extension, rainbow-arm crunch,
+rainbow-arm hold, and weighted bicycle-pass variations also await dedicated guides.
+The new hinged fly/row combination, hinged row, row-to-upright front raise,
+front-to-lateral raise, Chest fly, hinged-to-upright platter, hinged triceps
+extensions to upright platter, and hinged triceps extensions to biceps curls
+also await dedicated guides. Biceps curls reuses its shared guide.
+Class #3 remains text-only.
+Its block sumo squat, sumo-to-lateral-lunge combination, lateral lunge and pulses,
+and close squat on block and pulses have instructions pending dedicated guides.
+
 Band and Weights Toe reaches uses written instructions pending an accurate
 guide. Leg lowers reuses the shared leg-lowers rig with course equipment cues.
 
