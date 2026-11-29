@@ -1,6 +1,6 @@
 # Class format
 
-`mat-pilates-weights-block-03` ("Block + Weights Mat Pilates #3") version 9
+`mat-pilates-weights-block-03` ("Block + Weights Mat Pilates #3") version 12
 copies the original Block + Weights course with a revised warm-up: Thread the
 needle left (30s), right (30s), Cat and cows (60s), Child's pose to cobra (60s),
 Cobra twists (30s), and Downward facing dog (30s). The existing 60-second
@@ -23,24 +23,32 @@ to biceps curls; and biceps curls. The two triceps combinations use hinged
 kickback-style extensions rather than the former overhead extensions.
 Serve the platter starts hinged at the bottom and lifts the torso out of the
 hinge as the arms extend. The core end rest provides the 60-second kneeling setup;
-the old upper-body setup rest and exercises are replaced. Side body, lower body,
+the old upper-body setup rest and exercises are replaced. A one-minute rest ends
+upper body before side body. Side body, lower body,
 and Core + glutes + upper body follow as Circuits #3–5.
 Lower body is replaced by six 30-second movements per side: Sumo squat with
 foot on block, Sumo squat to lateral lunge, Lateral lunge with foot on block,
-Lateral lunge pulses, Close squat on block, and Close squat pulses. The second
-lateral-lunge step is pulses, as confirmed by the instructor. The side badge
+Close squat on block, Close squat on block to sumo squat, and Close squat pulses.
+The combination replaces lateral-lunge pulses and immediately precedes the
+close-squat pulses, retaining 30 seconds on both sides. The side badge
 identifies the floor foot and weight hand: right foot on block / left hand first,
 then left foot on block / right hand. Close squats bring both feet onto the
 block while retaining that hand; use the floor if both feet cannot be fully
-supported. The existing 120-second setup and 30-second side switch remain;
+supported. The setup is 60 seconds and the side switch remains 30 seconds;
 there are no rests between movements on a side.
 Circuit #5 replaces Single leg pike on each side with the shared Bird-dog
 extension and crunch movement (Bird Dog Crunch), retaining 40 seconds and each
 placement's side. All 15-second rests between its movements are removed;
-the 120-second setup and 30-second side switch remain. Other movements and
+the setup is shortened to 60 seconds and the side switch remains 30 seconds. Other movements and
 durations stay the same.
+Cooldown is Straight-Knee Calf Stretch left then right (30 seconds each),
+Standing forward fold (60s), Downward facing dog (30s), Child's pose with side
+stretches (60s), seated Side twist left then right (30s each), Reclined butterfly
+with block under glutes (30s), Sleeping tiger with block under glutes (60s),
+and Shavasana (180s). It lasts nine minutes;
+the former cooldown's Windshield wipers and figure-four twist are removed.
 Other exercise schedules and text-only presentation are retained. Total duration
-is 58:30. Shared exercise records are reused; new movements have instructions
+is 58:00. Shared exercise records are reused; new movements have instructions
 and await dedicated visual guides.
 
 `no-equipment-mat-pilates` ("No Equipment Mat Pilates") version 14 uses July 24's

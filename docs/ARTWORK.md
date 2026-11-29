@@ -9,8 +9,10 @@ front-to-lateral raise, Chest fly, hinged-to-upright platter, hinged triceps
 extensions to upright platter, and hinged triceps extensions to biceps curls
 also await dedicated guides. Biceps curls reuses its shared guide.
 Class #3 remains text-only.
-Its block sumo squat, sumo-to-lateral-lunge combination, lateral lunge and pulses,
-and close squat on block and pulses have instructions pending dedicated guides.
+Its block sumo squat, sumo-to-lateral-lunge combination, lateral lunge,
+close squat on block, close-squat-to-sumo combination, and close-squat pulses
+have instructions pending dedicated guides.
+Straight-Knee Calf Stretch also uses written instructions pending a dedicated guide.
 
 Band and Weights Toe reaches uses written instructions pending an accurate
 guide. Leg lowers reuses the shared leg-lowers rig with course equipment cues.

@@ -4,6 +4,7 @@ import { resolveCourseDefinition } from "../domain/resolve-course";
 import { matPilatesWeightsBlockCatalog } from "./mat-pilates-weights-block";
 import { matPilates0724Catalog } from "./mat-pilates-07-24";
 import { matPilatesWeightsCatalog } from "./mat-pilates-weights";
+import { weightsMobilityCatalog } from "../catalog/weights-mobility";
 
 const newExercises: ExerciseDefinition[] = [
   {
@@ -98,19 +99,20 @@ const armSequence = [
 ];
 const upperBodyPhase: CoursePhaseDefinition = {
   id: "upper-body", name: "Circuit #2: upper body",
-  items: armSequence.map(({ exercise, cue }): CourseItem => ({
+  items: [...armSequence.map(({ exercise, cue }): CourseItem => ({
     type: "exercise", id: `upper-body-${exercise.id}`, exerciseId: exercise.id,
     exerciseVersion: exercise.version, durationSeconds: 20,
     shortDescription: [kneelingCue, cue].filter(Boolean).join(" ")
-  }))
+  })), { type: "rest", id: "upper-body-end-rest", name: "REST", durationSeconds: 60,
+    shortDescription: "Set the weights down, rest, and prepare for the side-body circuit with your block and weights." }]
 };
 
 const lowerBodyMovements = [
   ["block-sumo-squat", "Sumo squat with foot on block", "Start in a wide stance with toes turned out comfortably and one foot fully supported on a stable block. Bend both knees in line with the toes to lower into a sumo squat, then press through both feet to rise. Keep the weight beside the leg off the block."],
   ["block-sumo-to-lateral-lunge", "Sumo squat to lateral lunge", "Lower into a sumo squat, then shift toward the foot off the block, bending that knee while lengthening the leg on the block. Return through center and repeat. Keep both feet supported and the bent knee aligned with the toes."],
   ["block-lateral-lunge", "Lateral lunge with foot on block", "Keep one foot supported on the block. Shift the hips back toward the leg off the block, bending that knee while lengthening the elevated leg. Press through the floor foot to return, keeping the weight in the hand on that same side."],
-  ["block-lateral-lunge-pulses", "Lateral lunge pulses with foot on block", "Keep one foot supported on the block and hold the lateral lunge toward the leg off the block. Pulse gently through the bent knee with hips back, keeping that knee aligned with the toes and the weight in the hand on the floor-foot side."],
   ["close-squat-on-block", "Close squat on block", "Set the weight down briefly if needed to step onto a stable block with both feet close together and fully supported. Pick up the weight in the same hand. Sit the hips back into a narrow squat, then rise with control. Use the floor if the block cannot securely support both feet."],
+  ["close-squat-on-block-to-sumo", "Close squat on block to sumo squat", "Start with both feet close together and fully supported on a stable block. Perform a close squat and rise. Step the working-side foot onto the floor into a wide sumo stance, keeping the other foot on the block, then perform a sumo squat. Rise before stepping back onto the block to repeat. Keep the weight in the same hand throughout; use the floor if the block cannot securely support the movement."],
   ["close-squat-on-block-pulses", "Close squat pulses on block", "Keep both feet close together and fully supported on the block. Hold a shallow squat and pulse gently up and down without locking the knees. Keep the weight in the same hand and use the floor if the block cannot support the stance securely."]
 ] as const;
 newExercises.push(...lowerBodyMovements.map(([id, name, longDescription]): ExerciseDefinition => ({
@@ -128,9 +130,11 @@ function lowerBodySide(side: ExerciseSide): CourseItem[] {
     return {
       type: "exercise", id: `${exerciseId}-${side}-${index + 1}`,
       exerciseId, exerciseVersion: 1, side, durationSeconds: 30,
-      shortDescription: movementIndex < 4
+      shortDescription: movementIndex < 3
         ? `${blockSide[0]?.toUpperCase()}${blockSide.slice(1)} foot on block; ${side} foot on floor. Hold the weight in the ${side} hand, on the same side as the foot off the block.`
-        : `Bring both feet close together onto the block, fully supported. Keep the weight in the ${side} hand. Use the floor if both feet do not fit securely.`
+        : movementIndex === 4
+          ? `Start with both feet close together on the block. For the sumo squat, step the ${side} foot onto the floor, keeping the ${blockSide} foot on the block. Keep the weight in the ${side} hand; return both feet to the block before the pulses.`
+          : `Bring both feet close together onto the block, fully supported. Keep the weight in the ${side} hand. Use the floor if both feet do not fit securely.`
     };
   });
 }
@@ -138,7 +142,7 @@ function lowerBodySide(side: ExerciseSide): CourseItem[] {
 const lowerBodyPhase: CoursePhaseDefinition = {
   id: "lower-body", name: "Circuit #4: lower body",
   items: [
-    { type: "rest", id: "lower-body-setup", name: "REST", durationSeconds: 120, shortDescription: "Prepare a stable block and one weight. Start with right foot on block, left foot on the floor, and weight in the left hand. Preview the close squat with both feet fully supported on the block, or use the floor." },
+    { type: "rest", id: "lower-body-setup", name: "REST", durationSeconds: 60, shortDescription: "Prepare a stable block and one weight. Start with right foot on block, left foot on the floor, and weight in the left hand. Preview the close squat with both feet fully supported on the block, or use the floor." },
     ...lowerBodySide("left"),
     { type: "rest", id: "lower-body-side-switch", name: "REST", durationSeconds: 30, shortDescription: "Set the weight down to switch. Place left foot on block and right foot on the floor; hold the weight in the right hand." },
     ...lowerBodySide("right")
@@ -162,21 +166,60 @@ const warmupItems: CourseItem[] = [
   { ...sourceItem(sourceWarmup?.items, "warmup-circuit-preview"), shortDescription: "Prepare for Circuit #1: core. Lie on your back with legs in tabletop. Keep one light weight within reach for the bicycle passes; the arm-sweep sequence starts on the left, then mirrors on the right." }
 ];
 
+const calfStretch: ExerciseDefinition = {
+  schemaVersion: 1, id: "straight-knee-calf-stretch", version: 1,
+  name: "Straight-Knee Calf Stretch", sideSupport: "left-right",
+  tags: ["mat-pilates", "mat"],
+  shortDescription: "The side badge identifies the back leg being stretched. Leave the weights down.",
+  longDescription: "Step the indicated leg back with toes pointing forward and heel resting on the floor. Keep the back knee straight without locking it, bend the front knee, and gently shift forward until you feel a comfortable calf stretch. Keep the torso long and use a wall for balance if needed."
+};
+newExercises.push(calfStretch);
+const forwardFold = weightsMobilityCatalog.exercises.find((exercise) => exercise.name === "Standing forward fold");
+const childSideStretch = matPilates0724Catalog.catalog.exercises.find((exercise) => exercise.name === "Child's pose with side stretches");
+const seatedTwist = matPilatesWeightsCatalog.catalog.exercises.find((exercise) => exercise.name === "Side twist" && exercise.sideSupport === "left-right");
+if (!forwardFold || !childSideStretch || !seatedTwist) throw new Error("Missing shared cooldown exercises");
+const originalCooldown = matPilatesWeightsBlockCatalog.course.phases.find((phase) => phase.id === "cooldown");
+const cooldownPhase: CoursePhaseDefinition = {
+  id: "cooldown", name: "Cooldown",
+  items: [
+    ...(["left", "right"] as const).map((side): CourseItem => ({
+      type: "exercise", id: `calf-stretch-${side}`, exerciseId: calfStretch.id,
+      exerciseVersion: 1, side, durationSeconds: 30,
+      shortDescription: `Set weights down. Step the ${side} leg back, keeping that knee straight and heel grounded; gently bend the front knee to stretch the ${side} calf.`
+    })),
+    { type: "exercise", id: "cooldown-forward-fold", exerciseId: forwardFold.id, exerciseVersion: forwardFold.version, durationSeconds: 60 },
+    { ...sourceItem(sourceWarmup?.items, "downward-facing-dog"), id: "cooldown-downward-facing-dog", durationSeconds: 30, shortDescription: "From the fold, bend the knees and walk the hands forward to downward facing dog. Lift the hips, keep knees soft, and lengthen through the spine." },
+    { type: "exercise", id: "cooldown-childs-pose-side-stretches", exerciseId: childSideStretch.id, exerciseVersion: childSideStretch.version, durationSeconds: 60,
+      shortDescription: "Lower knees to the mat and sit hips toward heels. Reach forward, walk hands right for a left-side stretch, then left for a right-side stretch; return to center." },
+    ...(["left", "right"] as const).map((side): CourseItem => ({
+      type: "exercise", id: `cooldown-seated-twist-${side}`, exerciseId: seatedTwist.id,
+      exerciseVersion: seatedTwist.version, side, durationSeconds: 30,
+      shortDescription: `Come to a comfortable seated position and sit tall. Gently turn the chest toward the ${side}, keeping both hips grounded and shoulders relaxed. Hold without forcing the twist, then return to center.`
+    })),
+    { ...sourceItem(originalCooldown?.items, "reclined-butterfly"), shortDescription: "Come up slowly, then roll onto your back. Position the block comfortably under the glutes, bring soles of feet together, and let knees open gently." },
+    sourceItem(originalCooldown?.items, "sleeping-tiger"),
+    sourceItem(originalCooldown?.items, "shavasana")
+  ]
+};
+
 const course: CourseDefinition = {
   ...structuredClone(matPilatesWeightsBlockCatalog.course),
   id: "mat-pilates-weights-block-03",
-  version: 9,
+  version: 12,
   title: "Block + Weights Mat Pilates #3",
   phases: matPilatesWeightsBlockCatalog.course.phases.flatMap((phase): CoursePhaseDefinition[] => {
     if (phase.id === "core" || phase.id === "upper-body") return [];
     if (phase.id === "warmup") return [{ ...phase, items: warmupItems }, corePhase, upperBodyPhase];
     if (phase.id === "lower-body") return [lowerBodyPhase];
+    if (phase.id === "cooldown") return [cooldownPhase];
     const names: Readonly<Record<string, string>> = {
       "side-body": "Circuit #3: side body",
       "lower-body": "Circuit #4: lower body",
       "core-glutes-upper-body": "Circuit #5: Core + glutes + upper body"
     };
     const copy = structuredClone(phase);
+    copy.items = copy.items.map((item) => item.type === "rest" && item.durationSeconds === 120
+      ? { ...item, durationSeconds: 60 } : item);
     if (copy.id === "core-glutes-upper-body") {
       copy.items = copy.items.filter((item) => item.type !== "rest"
         || item.id === "core-glutes-setup" || item.id === "core-glutes-side-switch")
@@ -191,7 +234,7 @@ const course: CourseDefinition = {
 
 export const matPilatesWeightsBlock03Catalog = {
   catalog: mergeExerciseCatalogs(matPilatesWeightsBlockCatalog.catalog, matPilates0724Catalog.catalog, {
-    schemaVersion: 1, tags: matPilatesWeightsBlockCatalog.catalog.tags, exercises: [...newExercises, bicepsCurls]
+    schemaVersion: 1, tags: matPilatesWeightsBlockCatalog.catalog.tags, exercises: [...newExercises, bicepsCurls, forwardFold, seatedTwist]
   }),
   course
 };
